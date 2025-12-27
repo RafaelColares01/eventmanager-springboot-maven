@@ -22,7 +22,6 @@ Tecnologias
 - Spring Boot
 - Maven
 - Coleções em memória (listas) para persistência temporária
-- (opcional) banco relacional caso você queira adicionar persistência
 
 Status
 
@@ -33,9 +32,9 @@ Requisitos
 - Java 17 ou superior
 - Maven 3.6+
 
-Como executar (modo desenvolvimento)
+Como executar
 
-No Windows PowerShell, a partir da raiz do projeto (`E:\EventManager`):
+No Windows PowerShell, a partir da raiz do projeto
 
 ```powershell
 # Rodar a aplicação diretamente com o plugin do Spring Boot
@@ -77,115 +76,11 @@ Executar testes
 mvn test
 ```
 
-Clonar o repositório
-
-```bash
-# clonando via HTTPS
-git clone https://github.com/RafaelColares01/eventmanager-springboot-maven.git
-cd eventmanager-springboot-maven
-```
-
 Estrutura do projeto
 
 - `src/main/java` - código fonte (controllers, services, repositories, entities)
 - `src/main/resources` - configurações (ex.: `application.properties`), templates e assets
 - `src/test/java` - testes automatizados
-
-Configuração de persistência
-
-Atualmente o projeto não utiliza um banco de dados: os dados são mantidos em listas na memória da aplicação (por exemplo, dentro de classes *repository* ou *service*). Isso facilita o aprendizado, mas significa que todos os dados são perdidos ao reiniciar a aplicação.
-
-Se você quiser adicionar persistência com um banco relacional, será necessário:
-
-1. Adicionar dependências de JPA e do driver do banco (por exemplo, PostgreSQL ou MySQL).
-2. Adaptar as classes de repositório para usar Spring Data JPA ou outra camada de persistência.
-3. Configurar `spring.datasource.*` em `application.properties`.
-
-Endpoints (status: controllers ainda não implementados)
-
-Observação: atualmente as classes dentro do pacote `controller` são interfaces vazias, portanto NÃO há endpoints expostos. Abaixo estão os endpoints planejados/esperados com base nas entidades e repositórios implementados — você pode usar isso como especificação para implementar os controllers.
-
-- Usuários
-  - POST /api/usuarios
-    - Descrição: cadastrar um novo usuário (valida CPF único)
-    - Payload (JSON):
-      ```json
-      {
-        "cpf": "12345678901",
-        "nome": "Rafael Colares",
-        "email": "rafaelmortimercolares@gmail.com"
-      }
-      ```
-    - Resposta: 201 Created com o objeto do usuário cadastrado
-  - GET /api/usuarios
-    - Descrição: listar todos os usuários
-    - Resposta: 200 OK com array de usuários
-
-- Eventos
-  - POST /api/eventos
-    - Descrição: criar um novo evento
-    - Payload (JSON):
-      ```json
-      {
-        "id": 1,
-        "nome": "Concerto XYZ",
-        "data": "2025-12-31T20:00:00",
-        "local": "Teatro Central",
-        "valorIngresso": 100.00,
-        "lotacaoMaxima": 500
-      }
-      ```
-    - Resposta: 201 Created com o objeto do evento
-  - GET /api/eventos
-    - Descrição: listar todos os eventos
-    - Resposta: 200 OK com array de eventos
-  - GET /api/eventos/{id}
-    - Descrição: buscar evento por id
-    - Resposta: 200 OK com objeto do evento ou 404 Not Found
-
-- Ingressos
-  - POST /api/ingressos
-    - Descrição: emitir/registrar um ingresso para um evento
-    - Payload (JSON):
-      ```json
-      {
-        "id": 1,
-        "eventoId": 1,
-        "cpfComprador": "12345678901",
-        "preco": 100.00
-      }
-      ```
-    - Resposta: 201 Created com o objeto do ingresso
-  - GET /api/ingressos
-    - Descrição: listar todos os ingressos
-    - Resposta: 200 OK com array de ingressos
-
-Exemplos de chamada (curl)
-
-- Cadastrar usuário (POST)
-
-```bash
-curl -X POST -H "Content-Type: application/json" -d '{"cpf":"12345678901","nome":"Rafael Colares","email":"rafael@example.com"}' http://localhost:8080/api/usuarios
-```
-
-- Listar eventos (GET)
-
-```bash
-curl http://localhost:8080/api/eventos
-```
-
-Boas práticas e dicas para recrutadores
-
-- Para rodar rapidamente, use `mvn spring-boot:run` — o projeto iniciará localmente na porta configurada (ver `application.properties`).
-- Para avaliar sua habilidade com testes, execute `mvn test` e veja os testes unitários/integrados.
-
-Contribuição
-
-Pull requests são bem-vindos. Para contribuir:
-
-1. Crie uma branch com a sua feature/fix: `git checkout -b feat/nome-da-feature`
-2. Faça commits pequenos e descritivos
-3. Abra um Pull Request para a branch `main`
 
 Licença
 
